@@ -1,13 +1,14 @@
 class Sidecar < Formula
   desc "Automatically connect an iPad as a Mac display when no physical monitor is attached"
   homepage "https://github.com/potato-yen/my-headless-sidecar"
-  url "https://github.com/potato-yen/my-headless-sidecar/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "9c6e2427b9c87c4d04d781ad1e7d3dfd6444a572d24161699b19f926429468d5"
+  url "https://github.com/potato-yen/my-headless-sidecar/archive/refs/tags/v0.1.3.tar.gz"
+  sha256 "401b8f5d159f6e99b36ecffb3b1e13d68767d818edda6ee167f2c208534c1e6d"
   license "MIT"
 
   depends_on :macos
 
   def install
+    ENV["SIDECAR_VERSION"] = version.to_s
     system "./scripts/build.sh"
     inreplace ".build/package/bin/sidecar", "@SIDECAR_RUNTIME@", (opt_libexec/"sidecar").to_s
     bin.install ".build/package/bin/sidecar"
