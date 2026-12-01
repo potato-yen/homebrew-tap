@@ -1,8 +1,8 @@
 class Sidecar < Formula
   desc "Automatically connect an iPad as a Mac display when no physical monitor is attached"
   homepage "https://github.com/potato-yen/my-headless-sidecar"
-  url "https://github.com/potato-yen/my-headless-sidecar/archive/refs/tags/v0.1.4.tar.gz"
-  sha256 "dbcffcec208b1c1a1c30d70d141b0a8fda5629c35a7e59a9ad282675c9f0b764"
+  url "https://github.com/potato-yen/my-headless-sidecar/archive/refs/tags/v0.1.5.tar.gz"
+  sha256 "05368d4d10fb972ae48102bf64abec364f37caef373ca38f32057ce31f229099"
   license "MIT"
 
   depends_on :macos
