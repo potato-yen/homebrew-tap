@@ -1,0 +1,35 @@
+class Sidecar < Formula
+  desc "Automatically connect an iPad as a Mac display when no physical monitor is attached"
+  homepage "https://github.com/potato-yen/my-headless-sidecar"
+  url "https://github.com/potato-yen/my-headless-sidecar/archive/refs/tags/v0.1.0.tar.gz"
+  sha256 "9c6e2427b9c87c4d04d781ad1e7d3dfd6444a572d24161699b19f926429468d5"
+  license "MIT"
+
+  depends_on :macos
+
+  def install
+    system "./scripts/build.sh"
+    inreplace ".build/package/bin/sidecar", "@SIDECAR_RUNTIME@", (opt_libexec/"sidecar").to_s
+    bin.install ".build/package/bin/sidecar"
+    (libexec/"sidecar").install Dir[".build/package/libexec/sidecar/*"]
+  end
+
+  def caveats
+    <<~EOS
+      Select your iPad and enable automatic connection:
+        sidecar setup
+
+      After upgrading, restart the user service:
+        sidecar restart
+
+      Before uninstalling the package, remove the user service:
+        sidecar uninstall
+      Use sidecar uninstall --purge to also remove settings.
+    EOS
+  end
+
+  test do
+    assert_equal "sidecar #{version}", shell_output("#{bin}/sidecar --version").strip
+    assert_match "setup", shell_output("#{bin}/sidecar --help")
+  end
+end
