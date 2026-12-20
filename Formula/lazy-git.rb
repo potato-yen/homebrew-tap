@@ -1,10 +1,14 @@
+# homebrew formula template. the release workflow fills in the version and
+# sha256 placeholders, then pushes the result to potato-yen/homebrew-tap.
+# deps changed? update the resources here too (sdist url + sha256 from PyPI)
 class LazyGit < Formula
   include Language::Python::Virtualenv
 
   desc "Tiny Git prompt that lets you pick branches, commits and files"
   homepage "https://github.com/potato-yen/Lazy-Git"
-  url "https://github.com/potato-yen/Lazy-Git/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "a51fb5c9b3284ed6405bfadf4d345691f535d39c4ab72acb75fa8000a071daf9"
+  url "https://github.com/potato-yen/Lazy-Git/archive/refs/tags/v0.1.1.tar.gz"
+  sha256 "cc51ae0f028b2ed10eeabeb32f93fdeae588b0af9dac4c93650b7afbab1016b5"
+  license "MIT"
 
   depends_on "python@3.15"
 
